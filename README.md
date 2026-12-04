@@ -1,18 +1,18 @@
-# Replication Package
+# Replication package
 
-This repository accompanies *A Comprehensive Study of Bugs in Modern Distributed Deep Learning Systems*. The study analyzes practitioner-facing issues in DeepSpeed, Megatron-LM, and Colossal-AI. The final dataset contains 849 issues, with 496 from DeepSpeed, 48 from Megatron-LM, and 305 from Colossal-AI.
+Replication materials for *A Comprehensive Study of Bugs in Modern Distributed Deep Learning Systems*. The annotated dataset contains 849 GitHub issues from DeepSpeed (496), Megatron-LM (48), and Colossal-AI (305).
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| [`data-collection.xlsx`](data-collection.xlsx) | Collected GitHub issue records, including issue URLs, titles, creation timestamps, labels, and comment counts. |
-| [`issue-analysis.xlsx`](issue-analysis.xlsx) | Final screened and annotated dataset, with issue-level symptom, root-cause, and fix-pattern labels. The workbook also records issue open duration and comment count. |
-| [`issue-analysis-kappa.xlsx`](issue-analysis-kappa.xlsx) | Paired annotations for the inter-rater agreement analysis. The primary and `(2)` columns contain the two sets of labels used for Cohen's kappa. |
-| [`cross-framework-stats.md`](cross-framework-stats.md) | Stage-level contingency tables, expected-frequency checks, pairwise test results, Benjamini–Yekutieli-adjusted p-values, and Cramér's V. |
+| [`data-collection.xlsx`](data-collection.xlsx) | GitHub issue records collected before manual screening. |
+| [`issue-analysis.xlsx`](issue-analysis.xlsx) | Final issue labels for symptoms, root causes, and fix patterns, with open durations and comment counts. |
+| [`issue-analysis-kappa.xlsx`](issue-analysis-kappa.xlsx) | Paired annotations for Cohen's κ. Columns ending in `(2)` hold the second set of labels. |
+| [`cross-framework-stats.md`](cross-framework-stats.md) | Contingency tables by stage, expected-frequency checks, pairwise tests, adjusted p-values, and Cramér's V. |
 
-## Reproducing the analyses
+## Cross-framework comparisons
 
-1. Use the GitHub issue URL to match records across workbooks. Start with [`issue-analysis.xlsx`](issue-analysis.xlsx) for the final dataset and use `Symptom` to identify each issue's stage and symptom category. Ignore the `(xiugai)` prefix on two symptom entries when reading their stages.
-2. To reconstruct the cross-framework comparisons, count categories by framework and stage. Use the 849 issues for symptoms, the 786 issues with a known root-cause label for root causes, and the 613 issues with both a known root cause and a known fix pattern for fix patterns. Treat blank labels and `Unknown` as unidentified. The [statistical settings](cross-framework-stats.md#statistical-measures) document the expected-frequency rule, Monte Carlo draws and seeds, multiple-testing adjustment, and effect-size calculation.
-3. For the agreement analysis, use the paired columns in [`issue-analysis-kappa.xlsx`](issue-analysis-kappa.xlsx) for symptoms, root causes, fix patterns, and the distributed-specific or general classification.
+Use the `Symptom` column in `issue-analysis.xlsx` to group issues by stage and symptom category. Remove the `(xiugai)` prefix when reading stage labels. The tables group `General Runtime & Behavioral Errors` under `General Runtime & Behavioral Error`.
+
+The pairwise tests use all 849 issues for symptoms, 786 with a known root cause for root causes, and 613 with both a known root cause and a known fix pattern for fix patterns. The [statistical settings](cross-framework-stats.md#statistical-measures) describe the tests and their parameters.
